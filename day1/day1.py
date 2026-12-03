@@ -15,7 +15,7 @@ def top_k(k: int, descending: 'bool | None'=True) -> List[int]:
         return []
 
     input = get_input_from_url(INPUT_URL)
-    input = list(input.text.split("\n"))
+    input = list(input.split("\n"))
 
     # tiebreak on id
     if descending:
