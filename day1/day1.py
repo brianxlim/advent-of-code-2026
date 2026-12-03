@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 from heapq import heapify, heappop
 from functools import reduce
 from typing import List
-import helpers
+from helpers import get_input_from_url
 
 load_dotenv()
 
@@ -14,7 +14,7 @@ def top_k(k: int, descending: 'bool | None'=True) -> List[int]:
     if k <= 0:
         return []
 
-    input = helpers.get_input_from_url(INPUT_URL)
+    input = get_input_from_url(INPUT_URL)
     input = list(input.text.split("\n"))
 
     # tiebreak on id
