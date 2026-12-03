@@ -1,28 +1,27 @@
 import os
-import requests
 from collections import Counter
 from dotenv import load_dotenv
 from heapq import heapify, heappop
 from functools import reduce
 from typing import List
+import helpers
 
 load_dotenv()
 
 INPUT_URL="https://adventofcode.com/2026/day/1/input"
-AOC_SESSION=os.getenv("AOC_SESSION")
 
 def top_k(k: int, descending: 'bool | None'=True) -> List[int]:
     if k <= 0:
         return []
-    
-    response = requests.get(INPUT_URL, cookies={"session": AOC_SESSION})
-    response = response.text.split("\n")
+
+    input = helpers.get_input_from_url(INPUT_URL)
+    input = list(input.text.split("\n"))
 
     # tiebreak on id
     if descending:
-        id_count = [(-count, int(id)) for id, count in Counter(response).items() if id.isdigit()]
+        id_count = [(-count, int(id)) for id, count in Counter(input).items() if id.isdigit()]
     else:
-        id_count = [(count, int(id)) for id, count in Counter(response).items() if id.isdigit()]
+        id_count = [(count, int(id)) for id, count in Counter(input).items() if id.isdigit()]
 
     heapify(id_count)
 
