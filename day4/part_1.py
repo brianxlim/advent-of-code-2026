@@ -15,7 +15,7 @@ def min_instructions(barcode: str) -> int:
 
             slot = i % k
             if slot in slots and slots[slot] != c:
-                ok = False  # two colors in one slot
+                ok = False  # two different colors in one slot
                 break
 
             slots[slot] = c
