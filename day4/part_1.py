@@ -4,18 +4,24 @@ INPUT_URL = "https://adventofcode.com/2026/day/4/input"
 COLORS = "roygbv"
 
 def min_instructions(barcode: str) -> int:
-    indexes = {c: [] for c in COLORS}
+    # try each cycle length k; position i uses instruction i % k
+    for k in range(1, len(barcode) + 1):
+        slots = {}  # slot -> color it must be
+        ok = True
 
-    for i, c in enumerate(barcode):
-        if c != "?":
-            indexes[c].append(i)
+        for i, c in enumerate(barcode):
+            if c == "?":
+                continue
 
-    candidates = set([i + 1 for i in range(len(barcode))])
+            slot = i % k
+            if slot in slots and slots[slot] != c:
+                ok = False  # two colors in one slot
+                break
 
-    # ban colors in the same slot
-    v = indexes.values()
+            slots[slot] = c
 
-    return min(candidates)
+        if ok:
+            return k
     
 
 def part_1():
@@ -39,4 +45,4 @@ if __name__ == "__main__":
     ]
     EXPECTED = [3, 2, 5, 4, 1, 1]
     test(min_instructions, TESTS, EXPECTED, "given")
-    # print(part_1())
+    print(part_1())
