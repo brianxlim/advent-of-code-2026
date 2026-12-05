@@ -8,6 +8,9 @@ load_dotenv()
 AOC_SESSION = os.getenv("AOC_SESSION")
 
 def get_input_from_url(url: str) -> str:
+    """
+    Fetch input with given url, returning text of the response.
+    """
     response = requests.get(url, cookies={"session": AOC_SESSION}).text.strip()
 
     return response
