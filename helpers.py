@@ -1,5 +1,6 @@
-import requests
 import os
+import requests
+import traceback
 from dotenv import load_dotenv
 from typing import List
 from collections.abc import Callable
@@ -41,8 +42,8 @@ def test(func: Callable , cases: List, expected: List, name: str="") -> bool:
             if res != exp:
                 failed.append((c, res, exp))
         except Exception as e:
-            print(f"==== TEST {name}FAILED ====")
-            print(e)
+            print(f"==== TEST {name}FAILED: input {c} ====")
+            traceback.print_exc()
             return False
 
     if len(failed) > 0:
