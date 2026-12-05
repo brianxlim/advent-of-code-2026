@@ -13,6 +13,16 @@ def get_input_from_url(url: str) -> str:
     return response
 
 def test(func: Callable , cases: List, expected: List, name: str="") -> bool:
+    """
+    Run unit tests for given function. 
+
+    Required: 
+    - cases: test cases, arguments to the function
+    - expected: expected answer for each corresponding test case
+    
+    Optional:
+    - name: name of the test
+    """
     name = name.strip()
     name = f"{name} " if len(name) > 0 else ""
     if len(cases) != len(expected):
