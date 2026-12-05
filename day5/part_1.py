@@ -36,12 +36,14 @@ def count_ways(buttons: 'str | None' = None) -> int:
         buttons = get_input_from_url(INPUT_URL)
 
     buttons = buttons.split()
+
     # every number reachable so far (0 = no buttons pressed)
     all_reachable = {0}
+    
     # numbers reachable with exactly `presses` presses
     latest = {0}
 
-    for presses in range(1, MAXIMUM_PRESSES + 1):
+    for _presses in range(1, MAXIMUM_PRESSES + 1):
         # press every button on every number from the previous round
         next_latest = set()
         for value in latest:
