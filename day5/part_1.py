@@ -1,6 +1,7 @@
-INPUT_URL = "https://adventofcode.com/2026/day/5/input"
 from helpers import get_input_from_url, test
 import re
+
+INPUT_URL = "https://adventofcode.com/2026/day/5/input"
 
 # At most 3 button presses
 MAXIMUM_PRESSES = 3
