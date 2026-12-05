@@ -11,7 +11,7 @@ MULTIPLY_RE = re.compile(r"\[\*([0-9]+)\]")
 DIVIDE_RE = re.compile(r"\[/([0-9]+)\]")
 REPLACE_RE = re.compile(r"\[([0-9]+)->([0-9]+)\]")
 
-def _apply_effect(button: str, value: int) -> int:
+def apply_effect(button: str, value: int) -> int:
     """
     Apply button effect to value and return the new displayed value.
     """
@@ -49,7 +49,7 @@ def count_ways(buttons: 'str | None' = None) -> int:
         next_latest = set()
         for value in latest:
             for button in buttons:
-                next_latest.add(_apply_effect(button, value))
+                next_latest.add(apply_effect(button, value))
 
         latest = next_latest
         all_reachable |= latest
