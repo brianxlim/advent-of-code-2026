@@ -83,10 +83,16 @@ def part_2(
         lambda r, c: (-r, c),
     ]
 
+    if not anchors:
+        raise ValueError("need at least one anchor to position the grid")
+
+    # any anchor works as the reference point for the shift
+    ref_id, (ref_x, ref_y) = next(iter(anchors.items()))
+
     for orient in orientations:
-        # shift that moves anchor 1 onto its target under this orientation
-        x1, y1 = orient(*lights["1"])
-        dx, dy = anchors["1"][0] - x1, anchors["1"][1] - y1
+        # shift that moves the reference anchor onto its target under this orientation
+        x0, y0 = orient(*lights[ref_id])
+        dx, dy = ref_x - x0, ref_y - y0
 
         def place(light_id: str) -> tuple:
             x, y = orient(*lights[light_id])
