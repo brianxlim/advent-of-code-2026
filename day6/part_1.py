@@ -20,9 +20,6 @@ def part_1(instructions: 'List[str] | None'=None) -> int:
             adjList[light_id].append(nei)
             adjList[nei].append(light_id)
 
-    # n = length of side of the sqaure
-    n = len(adjList)
-
     q = deque()
     for light, neighbours in adjList.items():
         if len(neighbours) == 2 or len(neighbours) == 3:
